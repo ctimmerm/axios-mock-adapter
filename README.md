@@ -68,6 +68,13 @@ To add a delay to responses, specify a delay amount (in milliseconds) when insta
 const mock = new AxiosMockAdapter(axiosInstance, { delayResponse: 2000 });
 ```
 
+To override that delay for a specific mock handler, use `withDelayInMs` before `reply` or `replyOnce`. A delay of `0` disables the default delay for that handler.
+
+```js
+mock.onGet("/foo").withDelayInMs(100).reply(200);
+mock.onGet("/bar").withDelayInMs(0).replyOnce(200);
+```
+
 You can restore the original adapter (which will remove the mocking behavior)
 
 ```js
